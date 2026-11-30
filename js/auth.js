@@ -26,7 +26,7 @@ if (registerForm) {
       return showAlert("authAlert", "Email này đã được đăng ký trước đó!", "warning");
     }
 
-    users.push({ fullname, email, password });
+      users.push({ fullname, email, password, role: "user" });
     localStorage.setItem("techstore_users", JSON.stringify(users));
 
     registerForm.reset();
@@ -125,4 +125,32 @@ function updateAuthNavbar() {
 document.addEventListener("DOMContentLoaded", () => {
   updateAuthNavbar();
   initAccountPage();
-});
+})
+// Khởi tạo sẵn tài khoản Admin mặc định nếu chưa có
+function initDefaultAdmin() {
+    const users = JSON.parse(localStorage.getItem("techstore_users")) || [];
+    if (!users.some(u => u.role === "admin")) {
+        users.push({
+            fullname: "Quản trị viên",
+            email: "admin@techstore.vn",
+            password: "admin123",
+            role: "admin"
+        });
+        localStorage.setItem("techstore_users", JSON.stringify(users));
+    }
+}
+function updateAuthNavbar() {
+    const navBtn = document.getElementById("navAuthBtn");
+    const currentUser = JSON.parse(localStorage.getItem("techstore_currentUser"));
+    if (navBtn && currentUser) {
+        const badge = currentUser.role === "admin" ? ' <span class="badge bg-warning text-dark">Admin</span>' : "";
+        navBtn.innerHTML = `<i class="bi bi-person-check-fill"></i> Xin chào, ${currentUser.fullname}${badge}`;
+        navBtn.href = "account.html";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    initDefaultAdmin();
+    updateAuthNavbar();
+    initAccountPage();
+});;
