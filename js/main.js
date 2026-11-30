@@ -170,10 +170,18 @@ function checkoutCart() {
   bootstrap.Modal.getInstance(document.getElementById("cartModal")).hide();
 }
 
+function isAdmin() {
+    const currentUser = JSON.parse(localStorage.getItem("techstore_currentUser"));
+    return currentUser && currentUser.role === "admin";
+}
+
 // Khởi chạy khi tải trang
 document.addEventListener("DOMContentLoaded", () => {
-  filterAndSort();
-  updateCartUI();
-  document.getElementById("searchInput")?.addEventListener("input", filterAndSort);
-  document.getElementById("sortSelect")?.addEventListener("change", filterAndSort);
+    if (isAdmin()) {
+        document.getElementById("btnUploadProduct")?.classList.remove("d-none");
+    }
+    filterAndSort();
+    updateCartUI();
+    document.getElementById("searchInput")?.addEventListener("input", filterAndSort);
+    document.getElementById("sortSelect")?.addEventListener("change", filterAndSort);
 });
